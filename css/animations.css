@@ -234,9 +234,9 @@
 }
 
 
-/* ═══ 9. SCHEDULE y CTA FINAL — gradientes en movimiento ═══════ */
+/* ═══ 9. UBICACIÓN y CTA FINAL — gradientes en movimiento ═══════ */
 
-.schedule::before{ animation:gradientSlide 6s ease-in-out infinite; }
+.location__card::before{ animation:gradientSlide 6s ease-in-out infinite; }
 @keyframes gradientSlide{
   0%,100%{ background-position:0% 50%; }
   50%    { background-position:100% 50%; }
@@ -302,7 +302,6 @@
 
 @supports (animation-timeline: view()){
   @media (prefers-reduced-motion: no-preference){
-    .js-enabled .venue,
     .js-enabled .symptom{
       animation:liftIn linear both;
       animation-timeline:view();

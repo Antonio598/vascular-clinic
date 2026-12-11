@@ -1,8 +1,8 @@
 # Vascular Clinic — Sitio web
 
 Página web de una sola sección continua (landing page) para **Vascular Clinic**, Panamá.
-Todo el sitio está diseñado con un solo objetivo: que el visitante entienda los servicios
-y las sedes, y termine **escribiendo por WhatsApp al +507 6986-6587** para agendar su cita.
+Todo el sitio está diseñado con un solo objetivo: que el visitante entienda qué hace la clínica
+y dónde está (Brisas del Golf), y termine **escribiendo por WhatsApp al +507 6134-5752** para agendar su cita.
 
 HTML, CSS y JavaScript puros. **Sin librerías, sin frameworks, sin compilación.**
 
@@ -53,13 +53,13 @@ Y visitar `http://localhost:8000`.
 Está en **un solo lugar**: [`js/main.js`](js/main.js), línea ~28.
 
 ```js
-var WHATSAPP = '50769866587';   // +507 6986-6587
+var WHATSAPP = '50761345752';   // +507 6134-5752
 ```
 
 Formato internacional, **sin `+`, sin espacios ni guiones**.
 
 > Los enlaces del HTML también traen el número como respaldo por si el JavaScript falla.
-> Si cambias el número, busca y reemplaza `50769866587` en `index.html` también
+> Si cambias el número, busca y reemplaza `50761345752` en `index.html` también
 > (en el editor: `Ctrl + H`).
 
 ### Cambiar el mensaje que se escribe solo en WhatsApp
@@ -68,63 +68,39 @@ Cada botón lleva su mensaje en el atributo `data-wa` dentro de `index.html`:
 
 ```html
 <a class="btn btn--primary js-wa"
-   data-wa="Hola, quiero agendar: Escleroterapia (Dra. Lady Pineda). ¿Qué disponibilidad tienen?">
+   data-wa="Hola, quiero información para agendar: Tratamientos vasculares.">
 ```
 
 Cambia solo el texto entre comillas. El script se encarga de codificarlo.
 
 Así sabes **desde qué sección** te escribió cada paciente, sin instalar analítica.
 
-### Agregar o quitar una sede
+### Identidad y ubicación (regla del contenido)
 
-En `index.html`, busca `id="sedes"`. Copia un bloque `<article class="venue">` completo
-y cambia tres cosas: el número (`01`, `02`…), el nombre y el enlace de Google Maps.
+El sitio representa **solo a Vascular Clinic**, en Signature Plaza, piso 2, consultorio 5,
+Brisas del Golf, San Miguelito. No existe una sección de "sedes": los hospitales donde
+atienden los cirujanos vasculares **no** son sucursales de la clínica y no deben aparecer
+como tales. Si algún día se quieren mostrar, van solo en el perfil individual del profesional.
 
-Recuerda actualizar también la lista de sedes en el **footer** y el contador `data-count="7"`
-del hero.
+La dirección aparece en: sección `id="ubicacion"` (con mapa), FAQ "¿Dónde están ubicados?",
+footer de las tres páginas y los datos estructurados (`MedicalClinic.address`).
 
-### Agregar las direcciones reales de las sedes
+### Agregar o cambiar una especialidad o profesional
 
-Dentro de cada `<article class="venue">`, justo debajo del `<h3 class="venue__name">`,
-puedes añadir:
-
-```html
-<p class="venue__addr">Calle 50, Ciudad de Panamá</p>
-```
-
-Y en `css/styles.css` agrega el estilo:
-
-```css
-.venue__addr{ color:var(--gris); font-size:.9rem; margin-bottom:1rem; }
-```
+En `index.html`, busca `id="especialidades"`. Cada especialidad es un
+`<article class="specialty">` con su número, nombre, la lista de profesionales
+(`<ul class="specialty__docs">`), la descripción y el botón de WhatsApp. Si agregas una,
+actualiza también los contadores del hero (`data-count`) y el `employee` del JSON-LD.
 
 ### Agregar o cambiar un servicio
 
-En `index.html`, busca `id="servicios"`. Cada servicio es un `<article class="service">`
-con: nombre, doctor, descripción, duración y el botón de WhatsApp.
+En `index.html`, busca `id="servicios"`. Los servicios están agrupados en tarjetas
+`<article class="service">` (Tratamientos vasculares, Pie diabético, Láser, Diagnóstico),
+cada una con su lista `<ul class="service__list">`.
 
-**Los precios no se muestran a propósito** — el chip dice "Consultar precio por WhatsApp".
-Es una decisión de marketing: genera la conversación en vez de que el paciente decida solo
-mirando un número. Si algún día quieres mostrarlos, cambia el texto del
-`<span class="chip chip--price">`.
-
-### Poner fotos reales de los doctores
-
-Guarda las fotos en `assets/` (por ejemplo `dra-pineda.jpg`). En `index.html`, dentro de
-`id="doctores"`, reemplaza el bloque del monograma:
-
-```html
-<span class="doctor__avatar">…</span>
-```
-
-por:
-
-```html
-<img src="assets/dra-pineda.jpg" alt="Dra. Lady Pineda" class="doctor__photo">
-```
-
-La clase `.doctor__photo` ya existe en el CSS. Hay un comentario en el HTML que te indica
-el punto exacto.
+**No se publican precios ni duraciones.** Los tiempos de consultas, estudios y
+procedimientos se manejan solo de forma interna para organizar la agenda; no los agregues
+a tarjetas, perfiles ni mensajes de agendamiento.
 
 ### Banner de cookies y páginas legales
 
@@ -245,13 +221,10 @@ Estas no son decisiones estéticas: cada una responde a datos de conversión del
 - **Un solo texto de CTA**, repetido en todas las secciones: *"Agendar por WhatsApp"*.
   Cuando el texto del botón cambia de sección en sección, el visitante duda.
 - **Las señales de confianza van pegadas al botón**, no en una sección aparte. Por eso debajo
-  del CTA principal dice *"Te respondemos por WhatsApp y confirmamos tu horario"*.
+  del CTA principal aparece la dirección de la clínica.
 - **Lenguaje de cuidado, no de presión.** En salud, la urgencia agresiva resta confianza.
-- **La sección "¿Es tu caso?" va antes que los servicios.** El paciente primero necesita
-  reconocerse en un síntoma; recién entonces le interesa el tratamiento.
 - **Los horarios no se publican.** Se convirtieron en el motivo principal para escribir:
-  *"Escríbenos y te decimos el próximo cupo disponible"*. Esto además resuelve el problema
-  real de que la agenda cambia por sede y por especialista.
+  la disponibilidad se confirma por WhatsApp, porque la agenda cambia por especialista.
 - **Sin testimonios inventados.** El espacio está libre para cuando tengas reseñas reales.
 
 ---
@@ -264,15 +237,15 @@ Estas no son decisiones estéticas: cada una responde a datos de conversión del
   y descripción optimizada.
 - **Accesibilidad**: navegación por teclado, `aria-expanded` en el menú y el FAQ, contraste
   AA y soporte de `prefers-reduced-motion`.
-- **Rendimiento**: cero peticiones a servidores externos (sin Google Fonts, sin CDN).
+- **Rendimiento**: sin Google Fonts ni CDN. La única carga externa es el mapa de Google
+  Maps en la sección Ubicación, con `loading="lazy"` (solo carga al acercarse).
   La red de puntos del fondo se apaga en móvil, fuera de pantalla y con la pestaña oculta.
 
 ---
 
 ## Pendientes sugeridos
 
-- [ ] Agregar las direcciones escritas de cada sede
-- [ ] Agregar fotos de la Dra. Pineda y el Dr. Camaño
+- [ ] Agregar fotos de los profesionales
 - [ ] Agregar testimonios reales de pacientes (con su autorización)
 - [ ] Registrar el dominio y conectarlo en EasyPanel
-- [ ] Crear el perfil de Google Business de cada sede y enlazarlo
+- [ ] Crear el perfil de Google Business de la clínica (Brisas del Golf) y enlazarlo

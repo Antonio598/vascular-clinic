@@ -26,7 +26,7 @@
   /* ══ 00. CONFIGURACIÓN ═══════════════════════════════════════
      👉 Para cambiar el número de WhatsApp, edita SOLO esta línea.
         Formato internacional, sin +, sin espacios ni guiones.     */
-  var WHATSAPP = '50769866587';   // +507 6986-6587
+  var WHATSAPP = '50761345752';   // +507 6134-5752
 
   var MENSAJE_POR_DEFECTO = 'Hola Vascular Clinic, quiero agendar una cita.';
 
